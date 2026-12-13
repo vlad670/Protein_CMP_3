@@ -4,10 +4,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -19,14 +15,18 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.protein.project.resources.Res
 import org.protein.project.resources.action_toggle_lang
 import org.protein.project.resources.action_toggle_theme
 import org.protein.project.resources.app_title
-import org.protein.project.ui.currentLanguage
+import org.protein.project.resources.ic_dark_mode
+import org.protein.project.resources.ic_language
+import org.protein.project.resources.ic_light_mode
 import org.protein.project.ui.isDarkTheme
-import org.protein.project.ui.locale.setAppLocale
+import org.protein.project.ui.toggleLanguage
+import org.protein.project.ui.toggleTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,19 +50,17 @@ fun AppScaffold(
                 navigationIcon = navigationIcon,
                 actions = {
                     actions()
-                    IconButton(onClick = {
-                        val next = if (currentLanguage == "ru") "en" else "ru"
-                        setAppLocale(next)
-                        currentLanguage = next
-                    }) {
+                    IconButton(onClick = { toggleLanguage() }) {
                         Icon(
-                            imageVector = Icons.Default.Language,
+                            painter = painterResource(Res.drawable.ic_language),
                             contentDescription = stringResource(Res.string.action_toggle_lang)
                         )
                     }
-                    IconButton(onClick = { isDarkTheme = !isDarkTheme }) {
+                    IconButton(onClick = { toggleTheme() }) {
                         Icon(
-                            imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
+                            painter = painterResource(
+                                if (isDarkTheme) Res.drawable.ic_light_mode else Res.drawable.ic_dark_mode
+                            ),
                             contentDescription = stringResource(Res.string.action_toggle_theme)
                         )
                     }

@@ -16,4 +16,15 @@
     <string name="unknown">Не указано</string>
     <string name="error_loading">Не удалось загрузить данные</string>
     <string name="retry">Повторить</string>
+    <string name="detail_pane_empty">Выберите белок слева</string>
+    <string name="action_favorite_add">В избранное</string>
+    <string name="action_favorite_remove">Убрать из избранного</string>
+    <string name="filter_favorites_only">Только избранное</string>
+    <string name="favorites_empty">В избранном пока пусто. Отметьте белок звёздочкой.</string>
+    <string name="list_from_cache">Данные из локального хранилища — сеть недоступна</string>
+    <string name="action_export_favorites">Экспорт</string>
+    <string name="export_saved_to">Сохранено: %1$s</string>
+    <string name="export_handed">Файл передан браузеру</string>
+    <string name="export_failed">Не удалось сохранить: %1$s</string>
+    <string name="export_dismiss">Понятно</string>
 </resources>
