@@ -3,14 +3,14 @@ package org.protein.project.ui.screens.detail
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -24,40 +24,33 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.protein.project.domain.Protein
 import org.protein.project.resources.Res
+import org.protein.project.resources.action_favorite_add
+import org.protein.project.resources.action_favorite_remove
 import org.protein.project.resources.amino_acid_sequence
-import org.protein.project.resources.back
 import org.protein.project.resources.error_loading
 import org.protein.project.resources.full_name
 import org.protein.project.resources.gene
+import org.protein.project.resources.ic_star
+import org.protein.project.resources.ic_star_filled
 import org.protein.project.resources.not_found
 import org.protein.project.resources.organism
 import org.protein.project.resources.related_proteins
 import org.protein.project.resources.retry
 import org.protein.project.resources.unknown
-import org.protein.project.ui.components.AppScaffold
 
 @Composable
 fun ProteinDetailScreen(
     state: ProteinDetailState,
     onProteinClick: (String) -> Unit,
-    onBackClick: () -> Unit,
+    onToggleFavoriteClick: () -> Unit = {},
     onRetryClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    AppScaffold(
-        modifier = modifier,
-        navigationIcon = {
-            IconButton(onClick = onBackClick) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(Res.string.back)
-                )
-            }
-        }
-    ) {
+    Box(modifier = modifier.fillMaxSize()) {
         when (state) {
             ProteinDetailState.Loading -> {
                 Box(
@@ -111,6 +104,8 @@ fun ProteinDetailScreen(
             is ProteinDetailState.Loaded -> {
                 ProteinDetailContent(
                     protein = state.protein,
+                    isFavorite = state.isFavorite,
+                    onToggleFavoriteClick = onToggleFavoriteClick,
                     onProteinClick = onProteinClick
                 )
             }
@@ -121,6 +116,8 @@ fun ProteinDetailScreen(
 @Composable
 fun ProteinDetailContent(
     protein: Protein,
+    isFavorite: Boolean,
+    onToggleFavoriteClick: () -> Unit,
     onProteinClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -130,11 +127,28 @@ fun ProteinDetailContent(
             .padding(16.dp)
             .verticalScroll(rememberScrollState())
     ) {
-        Text(
-            text = protein.entryName,
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = protein.entryName,
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.weight(1f)
+            )
+            IconButton(onClick = onToggleFavoriteClick) {
+                Icon(
+                    painter = painterResource(
+                        if (isFavorite) Res.drawable.ic_star_filled else Res.drawable.ic_star
+                    ),
+                    contentDescription = stringResource(
+                        if (isFavorite) Res.string.action_favorite_remove else Res.string.action_favorite_add
+                    ),
+                    tint = if (isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
         Spacer(modifier = Modifier.height(12.dp))
 
         Text(

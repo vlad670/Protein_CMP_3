@@ -25,5 +25,6 @@ data class RelatedProtein(
 @Immutable
 data class ProteinSearchResult(
     val items: List<Protein>,
-    val totalFound: Int
+    val totalFound: Int,
+    val fromCache: Boolean = false
 )

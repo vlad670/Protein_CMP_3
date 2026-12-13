@@ -10,7 +10,8 @@ sealed class ProteinDetailState {
 
     @Immutable
     data class Loaded(
-        val protein: Protein
+        val protein: Protein,
+        val isFavorite: Boolean = false
     ) : ProteinDetailState()
 
     @Immutable

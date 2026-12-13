@@ -86,9 +86,10 @@ kotlin {
         commonMain {
             kotlin.srcDir(generateApiConfig.map { generatedApiConfigDir })
             dependencies {
-                implementation(compose.materialIconsExtended)
                 implementation(libs.navigation3.runtime)
                 implementation(libs.navigation3.ui)
+                implementation(libs.adaptive.navigation3)
+                implementation(libs.androidx.lifecycle.viewmodelNavigation3)
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.kotlinx.serialization.json)
                 implementation(libs.ktor.client.core)
